@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Vendas e Estoque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header-nav">
+            <h1>🛒 Gestão de Vendas e Estoque</h1>
+        </div>
+        
+        <nav class="main-nav">
+            <button class="nav-btn active" data-target="venda-section">Venda</button>
+            <button class="nav-btn" data-target="gerenciamento-section">Gerenciamento</button>
+            <button class="nav-btn" data-target="estoque-section">Visualizar Estoque</button>
+        </nav>
+
+        <main class="content-area">
+            <div id="venda-section" class="page-section active">
+                <div class="quick-add-section">
+                    <h2>Adicionar Rápido ao Carrinho</h2>
+                    <div class="products-grid">
+                        </div>
+                </div>
+                <div class="cart-section">
+                    <h2>Itens no Carrinho</h2>
+                    <div id="cartItems" class="cart-items"></div>
+                    <div class="cart-summary">
+                        <div class="total-items">
+                            <strong>Total de itens: <span id="totalItems">0</span></strong>
+                        </div>
+                        <div class="cart-actions">
+                            <button id="clearCart" class="clear-btn">Limpar Carrinho</button>
+                            <button id="buyNow" class="buy-btn">🛒 Venda Agora</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="gerenciamento-section" class="page-section">
+                <div class="management-section">
+                    <h2>⚙️ Gerenciamento e Entradas</h2>
+                    <div class="management-forms">
+                        <div class="add-item-form">
+                            <h3>Adicionar Nova Categoria</h3>
+                            <form id="categoryForm">
+                                <div class="form-group">
+                                    <label for="categoryName">Nome da Categoria:</label>
+                                    <input type="text" id="categoryName" placeholder="Ex: Laticínios" required>
+                                </div>
+                                <button type="submit">➕ Adicionar Categoria</button>
+                            </form>
+                        </div>
+                        <div class="add-item-form">
+                            <h3>Adicionar Novo Fornecedor</h3>
+                            <form id="supplierForm">
+                                <div class="form-group">
+                                    <label for="supplierName">Nome do Fornecedor:</label>
+                                    <input type="text" id="supplierName" placeholder="Ex: Fazenda Leite Bom" required>
+                                </div>
+                                <button type="submit">➕ Adicionar Fornecedor</button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="add-product-container">
+                        <h3>Adicionar Novo Produto</h3>
+                        <form id="productForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="productName">Nome do Produto:</label>
+                                    <input type="text" id="productName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="productPrice">Preço (R$):</label>
+                                    <input type="number" id="productPrice" step="0.01" min="0" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="productStock">Estoque Inicial:</label>
+                                    <input type="number" id="productStock" min="0" value="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="productCategoryId">ID da Categoria:</label>
+                                    <input type="number" id="productCategoryId" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="productSupplierId">ID do Fornecedor:</label>
+                                    <input type="number" id="productSupplierId" required>
+                                </div>
+                            </div>
+                            <button type="submit">➕ Adicionar Produto</button>
+                        </form>
+                    </div>
+
+                </div>
+                <div class="stock-section">
+                    <h3>📦 Registrar Entrada de Estoque</h3>
+                    <div class="stock-form-container">
+                        <form id="stockForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="stockProduct">ID do Produto:</label>
+                                    <input type="number" id="stockProduct" placeholder="ID numérico do produto" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="stockQuantity">Quantidade a Adicionar:</label>
+                                    <input type="number" id="stockQuantity" min="1" placeholder="Ex: 50" required>
+                                </div>
+                            </div>
+                            <button type="submit">📥 Registrar Entrada</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div id="estoque-section" class="page-section">
+                <div class="stock-view-section">
+                    <h2>📋 Estoque Atual de Produtos</h2>
+                    <div id="product-table-container">
+                        <table class="product-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome do Produto</th>
+                                    <th>Preço (R$)</th>
+                                    <th>Qtd. em Estoque</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-table-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="purchaseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 Confirmar Venda</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="purchase-summary">
+                    <h3>Resumo da Venda</h3>
+                    <div id="purchaseItems" class="purchase-items"></div>
+                    <div class="purchase-total">
+                        <strong>Total de itens: <span id="purchaseTotalItems">0</span></strong>
+                    </div>
+                </div>
+                <div class="customer-info">
+                    <h3>Informações do Cliente</h3>
+                    <form id="customerForm">
+                        <div class="form-group">
+                            <label for="customerName">Nome Completo:</label>
+                            <input type="text" id="customerName" placeholder="Seu nome completo" required>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelPurchase" class="cancel-btn">Cancelar</button>
+                <button id="confirmPurchase" class="confirm-btn">✅ Finalizar Venda</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
